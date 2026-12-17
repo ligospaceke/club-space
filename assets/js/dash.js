@@ -34,12 +34,12 @@ export function renderDash(app) {
   const act = state.log().slice(0, 30).map(l => `<div class="drow"><div class="grow">${esc(l.text)}<br><small>${fmt(l.ts)} · ${esc(l.by)}</small></div></div>`).join('') || empty('No activity yet.');
   const V = {
     overview: `<div class="metrics"><div class="panel"><small>Total revenue</small><b class="big">${kes(total)}</b></div><div class="panel"><small>Open orders</small><b class="big">${all.filter(o => o.status !== 'done').length}</b></div><div class="panel"><small>All orders</small><b class="big">${all.length}</b></div></div>` +
-      card('Revenue by department', Object.entries(byDept).map(([k, v]) => `<div class="bar"><span>${esc(DEPTS[k])}</span><i style="width:${Math.max(4, v / max * 100)}%"></i><b>${kes(v)}</b></div>`).join('') || empty('No revenue yet. Paid orders show up here.')),
+      card('Revenue by department', Object.entries(byDept).map(([k, v]) => `<div class="bar"><span>${esc(DEPTS[k].n)}</span><i style="width:${Math.max(4, v / max * 100)}%"></i><b>${kes(v)}</b></div>`).join('') || empty('No revenue yet. Paid orders show up here.')),
     orders: card(`Open orders (${open.length})`, open.map(row).join('') || empty('No open orders. New payments appear here.')) + card(`Done (${done.length})`, done.slice(0, 10).map(row).join('') || empty('Nothing done yet.')),
     stock: card('Stock', ITEMS.filter(i => i.dept === d).map(i => `<div class="drow"><span class="grow">${esc(i.name)}</span><button class="btn sm ghost" data-stock="${i.id}">${oos.includes(i.id) ? 'Back in stock' : 'Mark sold out'}</button></div>`).join('') || empty('No items for this department.')),
     activity: card('Recent activity', act)
   };
-  app.innerHTML = `<section class="page dash"><div class="dtop"><h1>${ceo ? 'Owner' : esc(DEPTS[d])}</h1><div class="tabs" role="tablist">${tabs.map(t => `<button role="tab" aria-selected="${view === t[0]}" data-view="${t[0]}">${t[1]}</button>`).join('')}</div><button class="btn sm ghost" id="lo">Sign out</button></div>${V[view]}</section>`;
+  app.innerHTML = `<section class="page dash"><div class="dtop"><h1>${ceo ? 'Owner' : esc(DEPTS[d].n)}</h1><div class="tabs" role="tablist">${tabs.map(t => `<button role="tab" aria-selected="${view === t[0]}" data-view="${t[0]}">${t[1]}</button>`).join('')}</div><button class="btn sm ghost" id="lo">Sign out</button></div>${V[view]}</section>`;
   app.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { view = b.dataset.view; renderDash(app) });
   app.querySelectorAll('[data-act]').forEach(b => b.onclick = () => state.setStatus(b.dataset.id, b.dataset.act));
   app.querySelectorAll('[data-stock]').forEach(b => b.onclick = () => state.toggleOos(b.dataset.stock));

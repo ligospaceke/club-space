@@ -3,18 +3,20 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Club Space · Kimana</title>
-<meta name="description" content="Club Space in Kimana: drinks, food, pool, rooms, parking and events at Downtown and Upstairs.">
+<meta name="description" content="Club Space in Kimana. Downtown for drinks, food and pool. Upstairs for music, events and rooms.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/app.css">
 </head>
-<body>
+<body data-route="home">
 <div id="loader" class="loader" role="status" aria-live="polite"><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p id="loader-text">Club Space</p></div>
+<div class="prog" id="prog"></div>
+<header class="nav" id="nav"></header>
 <div id="scrim" class="scrim"></div>
-<header class="topbar"><button class="icon" data-menu aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="brand" href="#/">CLUB SPACE</a><button class="icon" data-open-cart aria-label="Open your order"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11H6.2zM9 8a3 3 0 0 1 6 0"/></svg><span class="count" data-count>0</span></button></header>
-<aside id="side" class="side" aria-label="Main menu"></aside>
+<aside id="side" class="side" aria-label="Menu"></aside>
 <main id="app" tabindex="-1"></main>
 <aside id="cart" class="cart" aria-label="Your order"></aside>
+<div id="obar" class="obar"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script type="module" src="assets/js/app.js"></script>
 </body>
